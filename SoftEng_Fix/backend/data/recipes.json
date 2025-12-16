@@ -1,0 +1,261 @@
+{
+  "recipes": [
+    {
+      "id": 1,
+      "title": "Mediterranean Chickpea Bowl",
+      "image": "http://localhost:3000/pictures/Chickpea-Bowl.jpg",
+      "calories": 420,
+      "protein_g": 18,
+      "carbs_g": 52,
+      "fat_g": 16,
+      "ingredients": [
+        "1 cup cooked chickpeas",
+        "1 small cucumber, diced",
+        "1 tomato, diced",
+        "2 tbsp olive oil",
+        "1 cup lettuce",
+        "1 tbsp lemon juice",
+        "1/4 tsp salt",
+        "1/4 tsp black pepper"
+      ],
+      "steps": [
+        "Rinse and drain the chickpeas, then pat them dry with a paper towel.",
+        "Warm a non-stick pan over medium heat, add 1 tbsp olive oil, and sauté chickpeas for 4–5 minutes.",
+        "Season chickpeas with salt and pepper, stir, and cook for another 2 minutes.",
+        "Prepare vegetables: dice cucumber and tomato, chop lettuce.",
+        "Add vegetables into a bowl, layering lettuce at the bottom for structure.",
+        "Add cooked chickpeas on top of the vegetables.",
+        "Whisk together remaining olive oil and lemon juice to create a light dressing.",
+        "Drizzle dressing over the bowl and toss gently before serving."
+      ]
+    },
+    {
+      "id": 2,
+      "title": "High‑Protein Breakfast Scramble",
+      "image": "http://localhost:3000/pictures/Breakfast-Scramble.png",
+      "calories": 310,
+      "protein_g": 28,
+      "carbs_g": 12,
+      "fat_g": 18,
+      "ingredients": [
+        "2 eggs",
+        "2 egg whites",
+        "1/4 cup spinach",
+        "1/4 cup diced bell pepper",
+        "1 tbsp olive oil",
+        "Salt & pepper to taste"
+      ],
+      "steps": [
+        "Crack eggs and egg whites into a bowl and whisk until fully combined.",
+        "Season the egg mixture with a pinch of salt and pepper.",
+        "Heat olive oil in a non-stick pan over medium heat.",
+        "Add diced bell pepper and cook for 2 minutes until slightly soft.",
+        "Add spinach and stir until wilted, about 1 minute.",
+        "Pour egg mixture into the pan, letting it sit for 10 seconds.",
+        "Gently push eggs from the edges toward the center using a spatula.",
+        "Cook until soft and fluffy, then remove from heat immediately to prevent overcooking."
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Vegan Buddha Bowl",
+      "image": "http://localhost:3000/pictures/Vegan-Buddha-Bowl.png",
+      "calories": 480,
+      "protein_g": 16,
+      "carbs_g": 65,
+      "fat_g": 18,
+      "ingredients": [
+        "1 cup cooked quinoa",
+        "1/2 cup roasted sweet potato",
+        "1/2 cup chickpeas",
+        "1/4 cup shredded carrots",
+        "1/4 cup sliced cucumber",
+        "2 tbsp tahini",
+        "1 tbsp lemon juice"
+      ],
+      "steps": [
+        "Wash and peel the sweet potato, then cut into cubes.",
+        "Toss cubes with a small amount of oil, salt, and pepper.",
+        "Roast at 200°C (400°F) for 20–25 minutes until soft and golden.",
+        "Arrange quinoa into a bowl as the base.",
+        "Add sweet potato, chickpeas, carrots, and cucumber in separate sections.",
+        "Whisk tahini with lemon juice and a splash of water until creamy.",
+        "Drizzle the tahini dressing evenly over the bowl and serve."
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Lean Chicken Grain Bowl",
+      "image": "http://localhost:3000/pictures/Lean-Chicken-Grain-Bowl.png",
+      "calories": 520,
+      "protein_g": 42,
+      "carbs_g": 48,
+      "fat_g": 18,
+      "ingredients": [
+        "150 g chicken breast",
+        "1 cup cooked brown rice",
+        "1/2 cup steamed broccoli",
+        "1/4 cup corn",
+        "1 tbsp soy sauce",
+        "1 tsp olive oil"
+      ],
+      "steps": [
+        "Season chicken breast lightly with salt, pepper, and optional garlic powder.",
+        "Heat a pan over medium heat with olive oil.",
+        "Cook chicken breast for 5–7 minutes on each side until fully cooked.",
+        "Let chicken rest for 2 minutes, then slice into strips.",
+        "Place cooked brown rice into a bowl as the base.",
+        "Top with sliced chicken, broccoli, and corn.",
+        "Drizzle with soy sauce before serving."
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Spinach Avocado Smoothie",
+      "image": "http://localhost:3000/pictures/Spinach-Avocado-Smoothie.png",
+      "calories": 320,
+      "protein_g": 12,
+      "carbs_g": 35,
+      "fat_g": 14,
+      "ingredients": [
+        "1 cup spinach",
+        "1/2 avocado",
+        "1 banana",
+        "1 cup almond milk",
+        "1 tbsp chia seeds"
+      ],
+      "steps": [
+        "Add spinach to the blender first to help it break down smoothly.",
+        "Scoop in avocado and add sliced banana.",
+        "Pour almond milk into the blender to help everything blend.",
+        "Add chia seeds for fiber and omega‑3.",
+        "Blend on high for 30–45 seconds until smooth and creamy.",
+        "Taste and adjust sweetness with a small amount of honey if desired."
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Tofu Stir‑Fry with Veggies",
+      "image": "http://localhost:3000/pictures/Tofu-Stir-Fry-with-Veggies.png",
+      "calories": 390,
+      "protein_g": 20,
+      "carbs_g": 28,
+      "fat_g": 22,
+      "ingredients": [
+        "150 g firm tofu",
+        "1 cup broccoli florets",
+        "1/2 cup sliced carrots",
+        "1/2 cup bell peppers",
+        "1 tbsp soy sauce",
+        "1 tbsp sesame oil"
+      ],
+      "steps": [
+        "Press tofu using paper towels for 10 minutes to remove excess moisture.",
+        "Cut tofu into even cubes for consistent cooking.",
+        "Heat sesame oil in a large pan over medium-high heat.",
+        "Add tofu cubes and fry until golden on all sides, about 6–7 minutes.",
+        "Remove tofu and set aside.",
+        "Add vegetables to the pan and stir-fry for 4 minutes.",
+        "Return tofu to the pan and pour soy sauce over the mixture.",
+        "Stir and cook for another 2 minutes, allowing flavors to combine."
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Oatmeal with Berries",
+      "image": "http://localhost:3000/pictures/Oatmeal-with-Berries.png",
+      "calories": 280,
+      "protein_g": 8,
+      "carbs_g": 52,
+      "fat_g": 6,
+      "ingredients": [
+        "1/2 cup rolled oats",
+        "1 cup water or milk",
+        "1/4 cup blueberries",
+        "1/4 cup strawberries, sliced",
+        "1 tsp honey"
+      ],
+      "steps": [
+        "Bring water or milk to a simmer in a small pot.",
+        "Add rolled oats and stir gently.",
+        "Cook for 3–4 minutes until the mixture thickens.",
+        "Transfer oatmeal to a bowl.",
+        "Top with fresh berries.",
+        "Drizzle honey for sweetness before serving."
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Teriyaki Salmon Bowl",
+      "image": "http://localhost:3000/pictures/Teriyaki-Salmon-Bowl.png",
+      "calories": 540,
+      "protein_g": 36,
+      "carbs_g": 48,
+      "fat_g": 22,
+      "ingredients": [
+        "120 g salmon filet",
+        "1 cup cooked rice",
+        "1/2 cup steamed broccoli",
+        "1/4 cup shredded carrots",
+        "1 tbsp teriyaki sauce"
+      ],
+      "steps": [
+        "Season salmon lightly with salt.",
+        "Heat a pan over medium heat and cook salmon skin-side down for 4 minutes.",
+        "Flip salmon and cook another 2–3 minutes until flaky.",
+        "Brush salmon with teriyaki sauce while still warm.",
+        "Assemble rice in a bowl.",
+        "Top with broccoli, carrots, and salmon.",
+        "Serve with extra teriyaki sauce if desired."
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Greek Yogurt Parfait",
+      "image": "http://localhost:3000/pictures/Greek-Yogurt-Parfait.png",
+      "calories": 250,
+      "protein_g": 15,
+      "carbs_g": 30,
+      "fat_g": 8,
+      "ingredients": [
+        "1 cup Greek yogurt",
+        "1/4 cup granola",
+        "1/4 cup mixed berries",
+        "1 tsp honey"
+      ],
+      "steps": [
+        "Spoon half the Greek yogurt into a glass.",
+        "Add a layer of berries and granola.",
+        "Repeat with another layer of yogurt.",
+        "Top with remaining berries.",
+        "Drizzle honey on top before serving."
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Vegetable Egg Fried Rice",
+      "image": "http://localhost:3000/pictures/Vegetable-Egg-Fried-Rice.png",
+      "calories": 430,
+      "protein_g": 14,
+      "carbs_g": 62,
+      "fat_g": 14,
+      "ingredients": [
+        "1 cup cooked cold rice",
+        "1 egg",
+        "1/4 cup peas",
+        "1/4 cup diced carrots",
+        "1 tbsp soy sauce",
+        "1 tsp oil"
+      ],
+      "steps": [
+        "Heat oil in a pan over medium heat.",
+        "Crack egg into the pan and scramble until fully cooked.",
+        "Add peas and carrots, cooking for 2 minutes.",
+        "Add cold rice (cold rice prevents mushiness).",
+        "Stir and break up clumps with spatula.",
+        "Add soy sauce and toss until evenly coated.",
+        "Cook for another 2–3 minutes until heated through."
+      ]
+    }
+  ]
+}

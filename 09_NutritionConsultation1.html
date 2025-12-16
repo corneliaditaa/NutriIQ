@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Nutritionist Consultation</title>
+        <style>
+            body {
+                background-color: #121212;
+                color: #ffffff;
+                font-family: Arial;
+                margin: 0;
+                padding: 20px;
+                display: flex;
+                justify-content: center;
+            }
+
+            .container {
+                max-width: 400px;
+                width: 100%;
+            }
+
+            .header-title {
+                font-size: 20px;
+                font-weight: 700;
+                margin-bottom: 20px;
+                color: #eeeeee;
+            }
+
+            .grid-wrapper {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+
+            .card {
+                background-color: #4e8c7c;
+                height: 140px;
+                border-radius: 16px;
+                position: relative;
+                overflow: hidden;
+                display: flex;
+                align-items: flex-end;
+                padding: 16px;
+                box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+                transition: transform 0.2s;
+            }
+
+            .card:hover {
+                transform: translateY(-2px);
+            }
+
+            .card::before {
+                content: "";
+                position: absolute;
+                top: -20px;
+                left: -10%;
+                width: 120%;
+                height: 100px;
+                background-color: rgba(0, 0, 0, 0.1);
+                border-radius: 50%;
+                filter: blur(0px);
+                z-index: 0;
+                clip-path: ellipse(60% 60% at 50% 20%);
+            }
+
+            .card::after {
+                content: "";
+                position: absolute;
+                top: -10px;
+                right: -20px;
+                width: 100px;
+                height: 80px;
+                background-color: rgba(0, 0, 0, 0.08);
+                border-radius: 50%;
+                z-index: 0;
+            }
+
+            .doctor-name {
+                position: relative;
+                z-index: 1;
+                font-size: 14px;
+                font-weight: 500;
+                color: #ffffff;
+                font-weight: bold;
+            }
+
+            .all-button {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                width: 90%;
+                z-index: 2;
+                position: fixed;
+                bottom: 20px;
+                left: 20px;
+            }
+
+            .button-list {
+                width: 100%;
+                background-color: #2F2F2F;
+                height: 60px;
+                border-radius: 100px;
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+                padding: 0 12px;
+                align-items: center;
+                opacity: 1;
+            }
+
+            .button1 {
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                background-color: #474747;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .button1 img {
+                width: 24px;
+                height: 24px;
+            }
+
+            .active {
+                background-color: #FF5A16 !important;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div id="app"></div>
+        </div>
+
+        <div class="all-button">
+            <div class="button-list">
+                    <div class="button1" onclick="window.location.href='05_Home.html'"><img src="./05-image/one.png"></div>
+                    <div class="button1" onclick="window.location.href='06_CalorieTracking.html'"><img src="./05-image/two.png"></div>
+                    <div class="button1" onclick="window.location.href='08_NutritionEducation1.html'"><img src="./05-image/three.png"></div>
+                    <div class="button1" onclick="window.location.href='07_HealthyRecipes1.html'"><img src="./05-image/four.png"></div>
+                    <div class="button1 active"><img src="./05-image/five.png"></div>
+                    <div class="button1" onclick="window.location.href='10_Personalized-Nutrition1.html'"><img src="./05-image/six.png"></div>
+            </div>
+        </div>
+
+        <script>
+            const dataHalaman = {
+                judul: "Nutritionist Consultation",
+                daftarDokter: [
+                    "Dr. Kelvin",
+                    "Dr. Justin",
+                    "Dr. Jeremy",
+                    "Dr. Jonathan",
+                    "Dr. Sherly",
+                    "Dr. Dita",
+                    "Dr. Marceline",
+                    "Dr. Otniel",
+                    "Dr. Angel",
+                    "Dr. Tiffany"
+                ]
+            };
+
+            function render(data) {
+                const app = document.getElementById('app');
+
+                const kartuHtml = data.daftarDokter.map(nama => {
+                    return `
+                        <div class="card" onclick="window.location.href='09_NutritionConsultation2.html'">
+                            <span class="doctor-name">${nama}</span>
+                        </div>
+                    `;
+                }).join('');
+
+                app.innerHTML = `
+                    <h1 class="header-title">${data.judul}</h1>
+                    <div class="grid-wrapper">
+                        ${kartuHtml}
+                    </div>
+                `;
+            }
+
+            render(dataHalaman);
+        </script>
+    </body>
+</html>

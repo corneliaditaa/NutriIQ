@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Simple Text List</title>
+        <style>
+            body {
+                background-color: #121212;
+                color: #e0e0e0;
+                font-family: Arial;
+                margin: 0; 
+                padding: 20px; 
+                display: flex; 
+                justify-content: center;
+            }
+
+            .arrow-container {
+                background-color: #232220;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+            }
+
+            .arrow-container img {
+                width: 18px;
+            }
+
+            .article-container {
+                max-width: 420px; 
+                width: 100%;
+                padding: 10px; 
+                border-radius: 12px;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            }
+            
+            .top-nav { 
+                display: flex; 
+                flex-direction: row;
+                align-items: center; 
+                margin-bottom: 26px;
+                justify-content: center;
+                gap: 20px;
+            }
+
+            .back-btn { 
+                background: #333; 
+                border: none; 
+                color: white; 
+                width: 32px; 
+                height: 32px; 
+                border-radius: 50%; 
+                margin-right: 12px; 
+                font-weight: bold; 
+                cursor: pointer; 
+            }
+
+            .header-title { 
+                font-size: 18px; 
+                font-weight: 600; 
+                margin: 0; 
+                line-height: 1.3; 
+            }
+
+            .main-image { 
+                width: 100%; 
+                height: auto; 
+                border-radius: 12px; 
+                margin-bottom: 12px; 
+                object-fit: cover; 
+            }
+
+            .meta-date { 
+                font-size: 12px; 
+                color: #a0a0a0; 
+                margin-bottom: 16px; 
+            }
+
+            .line-title {
+                color: #ffffff;
+                font-weight: 700;
+                font-size: 15px;
+                margin-top: 20px;   
+                margin-bottom: 6px;
+                display: block;
+            }
+
+            .line-text {
+                color: #cccccc;
+                font-size: 14px;
+                line-height: 1.5;
+                margin-bottom: 8px;
+                margin-top: 0;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div id="app" class="article-container"></div>
+        <script>
+            async function loadArticle() {
+                const id = localStorage.getItem("article_id");
+
+                if (!id) {
+                    document.getElementById("app").innerHTML = "<p>No article selected.</p>";
+                    return;
+                }
+
+                try {
+                    const res = await fetch(`http://localhost:3000/api/articles/detail/${id}`);
+                    const data = await res.json();
+
+                    if (!data.success) {
+                        document.getElementById("app").innerHTML = "<p>Failed to load article.</p>";
+                        return;
+                    }
+
+                    renderArticle(data.article);
+                } catch (err) {
+                    console.error("LOAD ARTICLE ERROR:", err);
+                    document.getElementById("app").innerHTML = "<p>Error loading article.</p>";
+                }
+            }
+
+            function renderArticle(article) {
+                const app = document.getElementById("app");
+
+                const htmlContent = (article.content || [])
+                    .map(line => `<div class="line-text">${line}</div>`)
+                    .join("");
+
+                const htmlSections = (article.sections || [])
+                    .map(sec => `
+                        <div class="line-title">${sec.subtitle}</div>
+                        <div class="line-text">${sec.text}</div>
+                    `)
+                    .join("");
+
+                app.innerHTML = `
+                    <div class="arrow-container" onclick="window.location.href='08_NutritionEducation1.html'">
+                        <img src="./03-image/arrow.png">
+                    </div>
+
+                    <h1 class="header-title">${article.title}</h1>
+
+                    <img src="${article.image}" class="main-image">
+
+                    <div class="meta-date">Last Updated: ${article.date}</div>
+
+                    ${htmlContent}
+                    ${htmlSections}
+                `;
+            }
+
+            document.addEventListener("DOMContentLoaded", loadArticle);
+        </script>
+    </body>
+</html>

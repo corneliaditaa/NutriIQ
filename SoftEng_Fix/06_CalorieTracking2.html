@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Food Input Validation</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: Arial;
+            }
+
+            body {
+                background-color: #121212;
+                color: #ffffff;
+                display: flex;
+                justify-content: center;
+                min-height: 100vh;
+            }
+
+            .container {
+                width: 100%;
+                max-width: 400px;
+                padding: 20px;
+                display: flex;
+                flex-direction: column;
+                margin-top: 100px;
+            }
+
+            .arrow-container {
+                background-color: #232220;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                position: absolute;
+                top: 40px;
+                left: 20px;
+            }
+
+            .arrow-container img {
+                width: 18px;
+            }
+
+            .form-group {
+                margin-bottom: 25px;
+            }
+
+            .label {
+                display: block;
+                font-size: 14px;
+                margin-bottom: 10px;
+                color: #dddddd;
+            }
+
+            .input-wrapper {
+                position: relative;
+                display: flex;
+                align-items: center;
+            }
+
+            .search-icon {
+                position: absolute;
+                left: 15px;
+                color: #888888;
+                width: 18px;
+                height: 18px;
+                pointer-events: none;
+                transition: color 0.3s;
+            }
+
+            .search-icon svg {
+                width: 100%;
+                height: 100%;
+                fill: none;
+                stroke: currentColor;
+                stroke-width: 2;
+                stroke-linecap: round;
+                stroke-linejoin: round;
+            }
+
+            .input-box {
+                width: 100%;
+                background-color: transparent;
+                border: 2px solid white;
+                border-radius: 10px;
+                padding: 14px 16px;
+                color: #ffffff;
+                font-size: 14px;
+                outline: none;
+                transition: border-color 0.3s;
+            }
+
+            .input-box.has-icon {
+                padding-left: 45px;
+            }
+
+            .input-box:focus {
+                border-color: #666666;
+            }
+
+            .input-box.error {
+                border-color: #B00020; /* Merah Error */
+            }
+
+            .error-text {
+                color: #B00020;
+                font-size: 12px;
+                margin-top: 8px;
+                display: none;
+            }
+
+            .submit-btn {
+                background-color: #ff5722;
+                color: white;
+                border: none;
+                width: 120px;
+                padding: 12px;
+                border-radius: 25px;
+                font-size: 14px;
+                font-weight: 600;
+                cursor: pointer;
+                margin: 30px auto 0 auto;
+                display: block;
+                transition: background-color 0.3s;
+            }
+
+            .submit-btn:hover {
+                background-color: #e64a19;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="container">
+            <div class="arrow-container" onclick="window.location.href='06_CalorieTracking.html'">
+                    <img src="./03-image/arrow.png">
+            </div>
+
+            <div class="form-group">
+                <label class="label" id="lbl-food"></label>
+                <div class="input-wrapper">
+                    <div class="search-icon">
+                        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    </div>
+                    <input type="text" class="input-box has-icon" id="inp-food" autocomplete="off">
+                </div>
+                <div class="error-text" id="err-food"></div>
+            </div>
+
+            <div class="form-group">
+                <label class="label" id="lbl-weight"></label>
+                <input type="text" class="input-box" id="inp-weight" autocomplete="off">
+                <div class="error-text" id="err-weight"></div>
+            </div>
+
+            <button class="submit-btn" id="btn-submit" onclick="window.location.href='06_CalorieTracking.html'"></button>
+        </div>
+
+        <script>
+            const lblFood = document.getElementById('lbl-food');
+            const inpFood = document.getElementById('inp-food');
+            const errFood = document.getElementById('err-food');
+
+            const lblWeight = document.getElementById('lbl-weight');
+            const inpWeight = document.getElementById('inp-weight');
+            const errWeight = document.getElementById('err-weight');
+
+            const btnSubmit = document.getElementById('btn-submit');
+
+            lblFood.textContent = "Food Name";
+            lblWeight.textContent = "Weight (grams)";
+            btnSubmit.textContent = "Submit";
+
+            btnSubmit.addEventListener('click', async function () {
+                let isValid = true;
+
+                // FOOD VALIDATION
+                if (inpFood.value.trim() === "") {
+                errFood.style.display = 'block';
+                errFood.innerText = "Food name is required";
+                isValid = false;
+                } else {
+                errFood.style.display = 'none';
+                }
+
+                // WEIGHT VALIDATION
+                if (inpWeight.value.trim() === "" || isNaN(inpWeight.value)) {
+                errWeight.style.display = 'block';
+                errWeight.innerText = "Valid weight is required";
+                isValid = false;
+                } else {
+                errWeight.style.display = 'none';
+                }
+
+                if (!isValid) return;
+
+                // TOKEN CHECK (VERY IMPORTANT)
+                const token = localStorage.getItem("token");
+                if (!token) {
+                alert("Session expired. Please login again.");
+                window.location.href = "03_LoginDefault.html";
+                return;
+                }
+
+                try {
+                const res = await fetch("http://localhost:3000/api/nutrition/food", {
+                    method: "POST",
+                    headers: {
+                    "Content-Type": "application/json",
+                    Authorization: "Bearer " + token
+                    },
+                    body: JSON.stringify({
+                    food_name: inpFood.value,
+                    weight: inpWeight.value
+                    })
+                });
+
+                const data = await res.json();
+
+                if (data.success) {
+                    alert("Food saved!");
+                    window.location.href = "06_CalorieTracking.html";
+                } else {
+                    alert(data.message || "Failed to save food");
+                }
+
+                } catch (err) {
+                console.error(err);
+                alert("Server error while saving food");
+                }
+            });
+        </script>
+    </body>
+</html>

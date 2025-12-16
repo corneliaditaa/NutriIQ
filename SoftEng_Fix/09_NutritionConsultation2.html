@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Doctor Profile</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: Arial;
+            }
+
+            body {
+                background-color: #121212;
+                color: #ffffff;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                min-height: 100vh;
+                padding: 20px;
+            }
+
+            .profile-card {
+                width: 100%;
+                max-width: 400px;
+                background-color: #121212;
+                padding: 20px;
+                position: relative;
+            }
+
+            .arrow-container {
+                background-color: #232220;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+            }
+
+            .arrow-container img {
+                width: 18px;
+            }
+
+            .header-section {
+                text-align: center;
+                margin-bottom: 30px;
+            }
+
+            .profile-image {
+                width: 120px;
+                height: 120px;
+                border-radius: 50%;
+                object-fit: cover;
+                border: 3px solid #2a2a2a;
+                margin-bottom: 15px;
+            }
+
+            .doctor-name {
+                font-size: 24px;
+                font-weight: 600;
+                letter-spacing: 0.5px;
+            }
+
+            .content-section {
+                font-size: 14px;
+                line-height: 1.6;
+                color: #dddddd;
+                margin-bottom: 80px;
+            }
+
+            .content-section h3 {
+                font-size: 16px;
+                color: #ffffff;
+                margin-top: 20px;
+                margin-bottom: 10px;
+                font-weight: 600;
+            }
+
+            .content-section ul {
+                list-style-position: outside;
+                padding-left: 20px;
+                margin-bottom: 15px;
+            }
+
+            .content-section li {
+                margin-bottom: 5px;
+                color: #cccccc;
+            }
+            
+            .content-section p {
+                margin-bottom: 5px;
+                font-weight: 500;
+                color: #eeeeee;
+            }
+
+            .cta-container {
+                position: sticky;
+                bottom: 20px;
+                width: 100%;
+                background-color: #121212;
+                padding-top: 10px;
+            }
+
+            .cta-btn {
+                width: 100%;
+                background-color: #ff5722;
+                color: white;
+                border: none;
+                padding: 15px;
+                border-radius: 30px;
+                font-size: 16px;
+                font-weight: 600;
+                cursor: pointer;
+                transition: background 0.3s;
+            }
+
+            .cta-btn:hover {
+                background-color: #e64a19;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="profile-card">
+            <div class="arrow-container" onclick="window.location.href='09_NutritionConsultation1.html'">
+                <img src="./03-image/arrow.png">
+            </div>
+            <div class="header-section">
+                <img src=""class="profile-image" id="img-target">
+                <h1 class="doctor-name" id="name-target"></h1>
+            </div>
+
+            <div class="content-section" id="content-target"></div>
+
+            <div class="cta-container">
+                <button class="cta-btn" onclick="window.location.href='09_NutritionConsultation3.html'">Schedule Consultation</button>
+            </div>
+        </div>
+
+        <script>
+            async function loadExpertProfile() {
+                const id = localStorage.getItem("expert_id");
+
+                if (!id) {
+                    document.getElementById("content-target").innerHTML = "<p>Expert not found.</p>";
+                    return;
+                }
+
+                try {
+                    const res = await fetch(`http://localhost:3000/api/experts/get-expert/${id}`);
+                    const data = await res.json();
+
+                    if (!data.success) {
+                        document.getElementById("content-target").innerHTML = "<p>Failed to load expert.</p>";
+                        return;
+                    }
+
+                    const exp = data.expert;
+
+                    document.getElementById("img-target").src = exp.image;
+                    document.getElementById("name-target").textContent = exp.name;
+
+                    let html = "";
+
+                    if (exp.specializations?.length) {
+                        html += `<h3>Specializations</h3><ul>`;
+                        exp.specializations.forEach(s => {
+                            html += `<li>${s}</li>`;
+                        });
+                        html += `</ul>`;
+                    }
+
+                    if (exp.workExperience?.length) {
+                        html += `<h3>Work Experience</h3>`;
+                        exp.workExperience.forEach(job => {
+                            html += `<p>${job.position} (${job.years})</p><ul>`;
+                            job.details.forEach(d => {
+                                html += `<li>${d}</li>`;
+                            });
+                            html += `</ul>`;
+                        });
+                    }
+
+                    if (exp.education?.length) {
+                        html += `<h3>Education</h3><ul>`;
+                        exp.education.forEach(ed => {
+                            html += `<li>${ed}</li>`;
+                        });
+                        html += `</ul>`;
+                    }
+
+                    document.getElementById("content-target").innerHTML = html;
+
+                } catch (err) {
+                    console.error("LOAD EXPERT ERROR:", err);
+                    document.getElementById("content-target").innerHTML = "<p>Error loading expert.</p>";
+                }
+            }
+
+            document.addEventListener("DOMContentLoaded", loadExpertProfile);
+        </script>
+    </body>
+</html>

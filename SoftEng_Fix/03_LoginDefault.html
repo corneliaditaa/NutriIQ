@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Login - NutrIQ</title>
+        <link rel="stylesheet" href="03_LoginDefault.css">
+    </head>
+
+    <body>
+        <div class="container">
+            <h1 class="title">Welcome Back to NutrIQ</h1>
+            <p class="subtitle">Eat better. Get back on track.</p>
+
+            <div class="form-group">
+                <label class="label">Email</label>
+                <input id="email" type="email" placeholder="Enter Email" class="input">
+                <small id="emailError" class="error-text"></small>
+            </div>
+
+            <div class="form-group">
+                <label class="label">Password</label>
+                <input id="password" type="password" placeholder="Enter Password" class="input">
+                <small id="passwordError" class="error-text"></small>
+            </div>
+
+            <a href="03_Forgot_Password.html" class="forgot">Forgot Password?</a>
+
+            <div class="separator">
+                <div class="line"></div>
+                <span>or</span>
+                <div class="line"></div>
+            </div>
+
+            <button class="google-btn">
+                <img src="./03-image/google.png" class="icon">
+                Continue with Google
+            </button>
+
+            <button class="apple-btn">
+                <img src="./03-image/apple.png" class="icon apple">
+                Continue with Apple
+            </button>
+
+            <button onclick="validateForm()" class="login-btn">Log In</button>
+
+            <p class="signup-text">
+                Don't have an account?
+                <a href="04_SignUp.html" class="signup-link">Sign Up</a>
+            </p>
+        </div>
+
+        <script>
+            function validateForm() {
+                let email = document.getElementById("email")
+                let password = document.getElementById("password")
+
+                let emailError = document.getElementById("emailError")
+                let passwordError = document.getElementById("passwordError")
+
+                let valid = true
+
+                email.classList.remove("error")
+                password.classList.remove("error")
+                emailError.style.display = "none"
+                passwordError.style.display = "none"
+
+                if (email.value.trim() === "") {
+                    email.classList.add("error")
+                    emailError.textContent = "Please enter your email"
+                    emailError.style.display = "block"
+                    valid = false
+                }
+
+                if (password.value.trim() === "") {
+                    password.classList.add("error")
+                    passwordError.textContent = "Please enter your password"
+                    passwordError.style.display = "block"
+                    valid = false
+                }
+
+                if (valid) {
+                    fetch("http://localhost:3000/api/auth/login", {
+                    method: "POST",
+                    headers: {
+                    "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                    email: email.value,
+                    password: password.value
+                    })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success && data.token && data.user.id) {
+                    // Save JWT token
+                    localStorage.setItem("token", data.token);
+                    // Save user ID
+                    localStorage.setItem("user_id", data.user.id);
+                    // Redirect after successful login
+                    window.location.href = "03_Verification.html";
+                    } else {
+                    // Backend error (wrong password, user not found, etc)
+                    alert(data.message || "Login failed");
+                    }
+                })
+                .catch(err => {
+                    console.error(err);
+                    alert("Server error. Please try again.");
+                });
+                }
+            }
+        </script>
+
+        <script>
+            document.getElementById("password").addEventListener("keydown", function (e) {
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                    validateForm();
+                }
+            });
+        </script>
+    </body>
+</html>

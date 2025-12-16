@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Sign Up</title>
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+                font-family: Arial, sans-serif;
+                background-color: #111;
+                color: #fff;
+            }
+
+            .container {
+                width: 80%;
+                margin: 0 auto;
+                padding: 30px 0px;
+            }
+
+            .title {
+                font-size: 22px;
+                font-weight: bold;
+                margin-bottom: 4px;
+            }
+
+            .subtitle {
+                color: #aaa;
+                font-size: 14px;
+                margin-bottom: 45px;
+            }
+
+            label {
+                display: block;
+                font-size: 14px;
+                margin-bottom: 6px;
+                margin-top: 18px;
+            }
+
+            input {
+                width: 92%;
+                padding: 12px;
+                border-radius: 10px;
+                border: 1px solid #333;
+                background-color: #181818;
+                color: #fff;
+                font-size: 14px;
+                margin-bottom: 5px;
+            }
+
+            input::placeholder {
+                color: #666;
+            }
+
+            .btn {
+                width: 92%;
+                padding: 14px;
+                background-color: #ff6a00;
+                border: none;
+                border-radius: 10px;
+                color: #fff;
+                font-size: 16px;
+                font-weight: bold;
+                margin-top: 330px;
+                cursor: pointer;
+            }
+
+            .bottom-text {
+                text-align: center;
+                width: 92%;
+                margin-top: 20px;
+                font-size: 14px;
+                color: #aaa;
+            }
+
+            .bottom-text a {
+                color: #ff6a00;
+                text-decoration: none;
+                font-weight: bold;
+            }
+
+            .arrow-container {
+                background-color: #232220;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                margin-bottom: 45px;
+            }
+
+            .arrow-container img {
+                width: 18px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="arrow-container" onclick="window.location.href='03_LoginDefault.html'">
+                <img src="03-image/arrow.png">
+            </div>
+
+            <div class="title">Create Your NutriAI Account</div>
+            <div class="subtitle">Eat better. Get back on track.</div>
+
+            <form>
+                <label>Full Name</label>
+                <input type="text" id="name" placeholder="Enter Full Name">
+
+                <label>Email</label>
+                <input type="email" id="email" placeholder="Enter Email">
+
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Enter Password">
+
+                <button class="btn" type="button" onclick="register()">Sign Up</button>
+            </form>
+
+            <div class="bottom-text">
+                Already have an account? <a href="03_LoginDefault.html">Log In</a>
+            </div>
+        </div>
+        <script>
+            function register() {
+                const name = document.getElementById("name").value;
+                const email = document.getElementById("email").value;
+                const password = document.getElementById("password").value;
+
+                fetch("http://localhost:3000/api/auth/register", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ name, email, password })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.success) {
+
+                        // Save SIGNUP token
+                        localStorage.setItem("signupToken", data.token);
+
+                        // Save email for UI
+                        localStorage.setItem("verifyEmail", email);
+
+                        window.location.href = "04_Verification.html";
+                    } else {
+                        alert("Error: " + data.message);
+                    }
+                })
+                .catch(err => {
+                    alert("Server error");
+                    console.error(err);
+                });
+            }
+        </script>
+    </body>
+</html>

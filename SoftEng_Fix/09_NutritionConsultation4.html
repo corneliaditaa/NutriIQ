@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Consultation Form</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: Arial;
+            }
+
+            body {
+                background-color: #121212;
+                color: #ffffff;
+                display: flex;
+                justify-content: center;
+                min-height: 100vh;
+                padding: 20px;
+            }
+
+            .container {
+                width: 100%;
+                max-width: 380px;
+                display: flex;
+                flex-direction: column;
+                position: relative;
+                height: 100%;
+            }
+
+            .arrow-container {
+                background-color: #232220;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                margin-top: 30px;
+            }
+
+            .arrow-container img {
+                width: 18px;
+            }
+
+            h1 {
+                text-align: center;
+                font-size: 22px;
+                font-weight: 700;
+                margin-bottom: 60px;
+                letter-spacing: 0.5px;
+            }
+
+            .form-group {
+                margin-bottom: 35px;
+                position: relative;
+            }
+
+            .form-label {
+                display: block;
+                font-size: 14px;
+                color: #aaaaaa;
+                margin-bottom: 8px;
+                padding-left: 2px;
+                font-weight: 700;
+            }
+
+            .form-input {
+                width: 100%;
+                background-color: transparent;
+                border: none;
+                border-bottom: 1px solid #555555;
+                color: #ffffff;
+                font-size: 16px;
+                padding: 5px 0;
+                outline: none;
+                transition: border-color 0.3s;
+            }
+
+            .form-input:focus {
+                border-bottom: 1px solid #ff5722;
+            }
+
+            .proceed-btn {
+                margin-top: 270px;
+                width: 100%;
+                background-color: #ff5722;
+                color: white;
+                border: none;
+                padding: 16px;
+                border-radius: 30px;
+                font-size: 16px;
+                font-weight: 700;
+                cursor: pointer;
+                transition: background 0.3s;
+            }
+
+            .proceed-btn:hover {
+                background-color: #e64a19;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="arrow-container" onclick="window.location.href='09_NutritionConsultation3.html'">
+                <img src="./03-image/arrow.png">
+            </div>
+            <h1>Consultation Form</h1>
+            <form onsubmit="submitConsultation(event)">
+                <div class="form-group">
+                    <label class="form-label">Complaints</label>
+                    <input id="complaints" type="text" class="form-input" autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Medical History</label>
+                    <input id="medical_history" type="text" class="form-input" autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Medications Currently Taken</label>
+                    <input id="medications" type="text" class="form-input" autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Daily Activities</label>
+                    <input id="daily_activities" type="text" class="form-input" autocomplete="off">
+                </div>
+
+                <button type="submit" class="proceed-btn">Proceed</button>
+            </form>
+        </div>
+
+        <script>
+            async function submitConsultation(event) {
+                event.preventDefault();
+
+                const expert_id = localStorage.getItem("expert_id");
+                if (!expert_id) {
+                    alert("No expert selected!");
+                    return;
+                }
+
+                const complaints  = document.getElementById("complaints").value;
+                const history     = document.getElementById("medical_history").value;
+                const meds        = document.getElementById("medications").value;
+                const activities  = document.getElementById("daily_activities").value;
+
+                const body = {
+                    user_id: localStorage.getItem("user_id"),
+                    expert_id,
+                    complaints,
+                    medical_history: history,
+                    medications: meds,
+                    daily_activities: activities
+                };
+
+                try {
+                    const res = await fetch("http://localhost:3000/api/consultations/create", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(body)
+                    });
+
+                    const data = await res.json();
+
+                    if (!data.success) {
+                        alert("Failed: " + data.message);
+                        return;
+                    }
+
+                    alert("Consultation submitted!");
+                    window.location.href = "09_NutritionConsultation1.html";
+
+                } catch (err) {
+                    console.error("SUBMIT ERROR:", err);
+                    alert("An error occurred.");
+                }
+            }
+        </script>
+    </body>
+</html>

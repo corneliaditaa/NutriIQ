@@ -1,0 +1,249 @@
+{
+  "articles": [
+    {
+      "id": 1,
+      "title": "5 Healthy Eating Habits You Can Start Today",
+      "image": "article1.png",
+      "date": "12 June, 2023",
+      "content": [
+        "Building a healthier diet doesn't always require drastic changes. Small, consistent habits often have the biggest long-term impact.",
+        "This article highlights five simple and practical habits you can begin right away to improve your overall nutrition and well-being."
+      ],
+      "sections": [
+        {
+          "subtitle": "1. Start Your Day With a Nutritious Breakfast",
+          "text": "A balanced breakfast helps stabilize energy levels and support concentration throughout the day. Foods like oatmeal, eggs, yogurt, nuts, and fresh fruit provide a strong combination of fiber, protein, and essential vitamins."
+        },
+        {
+          "subtitle": "2. Add More Fruits and Vegetables",
+          "text": "Fruits and vegetables are rich in fiber, antioxidants, and micronutrients that support immune health and digestion. Aim for at least 3–5 servings daily. A simple rule: make your plate colorful."
+        },
+        {
+          "subtitle": "3. Stay Hydrated",
+          "text": "Drinking enough water is crucial for your health. It helps regulate body temperature, lubricates joints, and supports digestion."
+        },
+        {
+          "subtitle": "4. Reduce Processed Foods",
+          "text": "Limiting processed snacks and sugary foods can help maintain stable blood sugar and reduce inflammation."
+        },
+        {
+          "subtitle": "5. Practice Mindful Eating",
+          "text": "Slow down, enjoy your meal, and pay attention to hunger cues. Mindful eating can prevent overeating and improve digestion."
+        }
+      ]
+    },
+
+    {
+      "id": 2,
+      "title": "Why Hydration Matters More Than You Think",
+      "image": "article2.png",
+      "date": "20 July, 2023",
+      "content": [
+        "Water plays a vital role in nearly every function of the human body. Yet many people still struggle to drink enough water daily.",
+        "Proper hydration boosts energy, supports digestion, and improves focus."
+      ],
+      "sections": [
+        {
+          "subtitle": "1. Hydration and Brain Function",
+          "text": "Even mild dehydration can affect mood, memory, and concentration. Drinking water consistently helps maintain cognitive performance throughout the day."
+        },
+        {
+          "subtitle": "2. Water for Digestion",
+          "text": "Water helps break down food and promotes smooth digestion. It also prevents constipation by softening stool."
+        },
+        {
+          "subtitle": "3. How Much Water Should You Drink?",
+          "text": "Most people benefit from 6–8 glasses per day, but needs vary depending on activity level and climate."
+        }
+      ]
+    },
+
+    {
+      "id": 3,
+      "title": "Understanding Macros: Protein, Carbs, and Fats",
+      "image": "article3.png",
+      "date": "05 March, 2024",
+      "content": [
+        "Macronutrients fuel your daily activities and keep your body functioning. Understanding them helps you make smarter food choices.",
+        "Each macro plays a unique role in maintaining your energy, strength, and metabolism."
+      ],
+      "sections": [
+        {
+          "subtitle": "Protein",
+          "text": "Protein supports muscle repair, immune function, and hormone production. Great sources include chicken, tofu, eggs, lentils, and yogurt."
+        },
+        {
+          "subtitle": "Carbohydrates",
+          "text": "Carbs are your body’s primary energy source. Choose whole grains, fruits, and vegetables over refined sugars."
+        },
+        {
+          "subtitle": "Healthy Fats",
+          "text": "Healthy fats support brain function and hormone balance. Avocados, nuts, olive oil, and fatty fish are excellent choices."
+        }
+      ]
+    },
+
+    {
+      "id": 4,
+      "title": "How to Build a Balanced Meal Every Time",
+      "image": "article4.png",
+      "date": "15 January, 2024",
+      "content": [
+        "Creating a balanced meal doesn’t have to be complicated. Following a simple structure ensures you get the nutrients you need.",
+        "This method works for any cuisine and any dietary preference."
+      ],
+      "sections": [
+        {
+          "subtitle": "1. Fill Half Your Plate With Vegetables",
+          "text": "Vegetables are low in calories but rich in vitamins, minerals, and fiber. Aim to include at least two different colors."
+        },
+        {
+          "subtitle": "2. Add Lean Protein",
+          "text": "Protein keeps you full and supports muscle health. Options include chicken, tofu, beans, eggs, or fish."
+        },
+        {
+          "subtitle": "3. Include Whole Grains or Healthy Carbs",
+          "text": "Quinoa, brown rice, whole wheat pasta, and potatoes provide lasting energy."
+        },
+        {
+          "subtitle": "4. Don’t Forget Healthy Fats",
+          "text": "Olive oil, nuts, seeds, and avocado add flavor and improve nutrient absorption."
+        }
+      ]
+    },
+
+    {
+      "id": 5,
+      "title": "The Truth About Sugar: What You Need to Know",
+      "image": "article5.png",
+      "date": "11 December, 2023",
+      "content": [
+        "Sugar is naturally found in many foods, but added sugar can become a major health issue when consumed in excess.",
+        "Understanding where sugar hides can help you manage your intake and support long-term health."
+      ],
+      "sections": [
+        {
+          "subtitle": "Natural vs Added Sugar",
+          "text": "Natural sugar from fruit and dairy comes with fiber and nutrients. Added sugar offers calories but no nutritional benefit."
+        },
+        {
+          "subtitle": "Hidden Sugars in Foods",
+          "text": "Many packaged foods contain hidden sugar — even savory ones like sauces and bread."
+        },
+        {
+          "subtitle": "How to Reduce Sugar Intake",
+          "text": "Choose whole foods, read nutrition labels, and look for healthier alternatives."
+        }
+      ]
+    },
+
+    {
+      "id": 6,
+      "title": "Meal Prep Tips for Busy People",
+      "image": "article6.png",
+      "date": "18 August, 2023",
+      "content": [
+        "Meal prep saves time, money, and stress. It also helps you stay consistent with healthy eating habits.",
+        "You don’t need to spend hours cooking — simple planning goes a long way."
+      ],
+      "sections": [
+        {
+          "subtitle": "1. Plan 2–3 Core Meals",
+          "text": "Choose meals that store well, like bowls, stir-fries, and soups."
+        },
+        {
+          "subtitle": "2. Prep Ingredients, Not Just Meals",
+          "text": "Washing and cutting vegetables in advance makes cooking quicker throughout the week."
+        },
+        {
+          "subtitle": "3. Use Containers Smartly",
+          "text": "Store meals in portion-sized containers to prevent overeating and save space."
+        }
+      ]
+    },
+
+    {
+      "id": 7,
+      "title": "Understanding Portion Control",
+      "image": "article7.png",
+      "date": "22 February, 2024",
+      "content": [
+        "Portion control helps maintain a healthy weight without restricting foods you love.",
+        "Learning to recognize realistic portion sizes can transform your eating habits."
+      ],
+      "sections": [
+        {
+          "subtitle": "1. Use Visual Guides",
+          "text": "Protein = palm-size, Carbs = cupped handful, Fats = thumb-size."
+        },
+        {
+          "subtitle": "2. Eat Slowly",
+          "text": "It takes 20 minutes for your brain to register fullness. Slower eating prevents overeating."
+        }
+      ]
+    },
+
+    {
+      "id": 8,
+      "title": "Gut Health: Why It Matters",
+      "image": "article8.png",
+      "date": "03 November, 2023",
+      "content": [
+        "Your gut microbiome affects digestion, immunity, and even mental health.",
+        "Feeding your gut the right foods can improve your overall wellness."
+      ],
+      "sections": [
+        {
+          "subtitle": "1. Eat More Fiber",
+          "text": "Fiber supports healthy digestion and feeds good gut bacteria."
+        },
+        {
+          "subtitle": "2. Add Probiotics",
+          "text": "Foods like yogurt, kimchi, and kombucha help balance your microbiome."
+        }
+      ]
+    },
+
+    {
+      "id": 9,
+      "title": "Healthy Snacks That Keep You Full",
+      "image": "article9.png",
+      "date": "27 April, 2024",
+      "content": [
+        "Snacking isn't unhealthy — choosing the *wrong* snacks is.",
+        "Smart snacks help maintain energy and prevent overeating later."
+      ],
+      "sections": [
+        {
+          "subtitle": "1. Protein-Rich Snacks",
+          "text": "Greek yogurt, boiled eggs, and edamame keep hunger away longer."
+        },
+        {
+          "subtitle": "2. High-Fiber Snacks",
+          "text": "Fruit, nuts, and whole-grain crackers provide lasting energy."
+        }
+      ]
+    },
+
+    {
+      "id": 10,
+      "title": "Plant-Based Eating for Beginners",
+      "image": "article10.png",
+      "date": "10 May, 2024",
+      "content": [
+        "Plant-based eating doesn't require eliminating meat completely — it's about prioritizing whole, plant-rich foods.",
+        "This lifestyle offers long-term benefits for your health and the environment."
+      ],
+      "sections": [
+        {
+          "subtitle": "1. Start With Simple Swaps",
+          "text": "Replace meat once a week with beans, tofu, or lentils."
+        },
+        {
+          "subtitle": "2. Make Plants the Star",
+          "text": "Fill most of your plate with vegetables, grains, and legumes."
+        }
+      ]
+    }
+  ]
+}

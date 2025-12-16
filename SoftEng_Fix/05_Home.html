@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Daily Calories UI</title>
+        <style>
+            body {
+                margin: 0;
+                padding: 20px;
+                font-family: Arial;
+                background:#0f0f0f;
+                color:white;
+            }
+
+            h2 {
+                font-weight: 600;
+            }
+
+            #main-container {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                height: 100%;
+                width: 100%;
+                position: fixed;
+                opacity: 0.05;
+                margin: 0;
+                z-index: 1;
+            }
+
+            #word-container {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                height: 100%;
+                width: 100%;
+                color: white;
+            }
+
+            #judul {
+                font-size: 40px;
+                font-weight: bold;
+                margin-bottom: 20px;
+            }
+
+            #iq {
+                color: #FF5A16 !important;
+            }
+
+            .one {
+                color: white;
+                font-size: 20px;
+                display: flex;
+                flex-direction: row;
+                font-weight: bold;;
+            }
+
+            #healthy {
+                background-color: #FF5A16;
+                border-radius: 50px;
+                padding: 3px 5px 3px 5px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .awal {
+                display: flex;
+                flex-direction: row;
+                gap: 15px;
+                align-items: center;
+            }
+
+            .awal div {
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+            }
+
+            .container {
+                width: 100%;
+            }
+
+            .card {
+                background:#d7c7ff;
+                padding:20px;
+                border-radius:20px;
+                margin-bottom:20px;
+                color: black;
+                font-weight: bold;
+            }
+
+            .atas {
+                margin-bottom: 10px;
+                display: flex;
+                justify-content: flex-end;
+            }
+
+            .atas div {
+                background-color: white;
+                width : 44px;
+                height : 44px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                border-radius: 50%;
+            }
+
+            .atas div img {
+                width: 24px;
+                height: 24px;
+            }
+
+            .donut {
+                width:180px;
+                height:180px;
+                border-radius:50%;
+                background:conic-gradient(#000 0deg, #000, #ffffff55);
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                margin:auto;
+                cursor: pointer;
+            }
+
+            .donut-inner {
+                width:110px;
+                height:110px;
+                background:#e9dcff;
+                border-radius:50%;
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                flex-direction:column;
+                color:#333;
+                font-size:22px;
+                font-weight:700;
+            }
+
+            /* GRID MAKRO */
+            .grid {
+                display:grid;
+                grid-template-columns:1fr 1fr;
+                gap:15px;
+                margin-bottom: 90px;
+            }
+
+            /* CARD MAKRO */
+            .macro {
+                padding:20px;
+                border-radius:18px;
+                cursor: pointer;
+            }
+
+            .label {
+                font-size:20px;
+                font-weight:600;
+            }
+
+            .progress-bar {
+                width:100%;
+                height:7px;
+                background:#00000030;
+                border-radius:10px;
+                margin:10px 0;
+            }
+
+            .progress {
+                height:7px;
+                background:#000;
+                border-radius:10px;
+                width:0%;
+                transition:0.5s;
+            }
+
+            .subtext {
+                font-size:14px;
+            }
+
+            .all-button {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                width: 90%;
+                z-index: 2;
+                position: fixed;
+                bottom: 20px;
+                left: 20px;
+            }
+
+            .button-list {
+                width: 100%;
+                background-color: #2F2F2F;
+                height: 60px;
+                border-radius: 100px;
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+                padding: 0 12px;
+                align-items: center;
+                opacity: 1;
+                cursor: pointer;
+            }
+
+            .button1 {
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                background-color: #474747;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                cursor: pointer;
+                z-index: 9999;
+            }
+
+            .button1 img {
+                width: 24px;
+                height: 24px;
+            }
+
+            .active {
+                background-color: #FF5A16 !important;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div id="main-container">
+            <div id="word-container">
+                <div id="judul">Nutr<span id="iq">IQ</span></div>
+                <div class="one">Eating&nbsp; <span id="healthy">healthy</span></div>
+                <div class="one">made easy!</div>
+            </div>
+
+            <div id="image-container">
+                <img src="./01-image/Cute Component.png">
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="awal">
+                <div>
+                    <img src="./05-image/avatar.png">
+                </div>
+                <h3>Good Morning</h3>
+            </div>
+            <h2>Count Your Daily Calories</h2>
+
+            <div class="card">
+                Calories
+                <div class="donut" id="donut" style="--percent: 0deg;">
+                    <div class="donut-inner">
+                        <div id="calorieValue">0</div>
+                        <div style="font-size:14px;">Left</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div class="macro" style="background:#f6ff9d; color: black; font-weight: bold;">
+                    <div class="atas">
+                        <div>
+                            <img src="./05-image/carb-image.png">
+                        </div>
+                    </div>
+                    <div class="label">Carbs</div>
+                    <div class="progress-bar"><div class="progress" id="carbBar"></div></div>
+                    <div class="subtext" id="carbText">0g / 0g</div>
+                </div>
+
+                <div class="macro" style="background:#7cf9b9; color: black; font-weight: bold;">
+                    <div class="atas">
+                        <div>
+                            <img src="./05-image/protein-image.png">
+                        </div>
+                    </div>
+                    <div class="label">Protein</div>
+                    <div class="progress-bar"><div class="progress" id="proteinBar"></div></div>
+                    <div class="subtext" id="proteinText">0g / 0g</div>
+                </div>
+
+                <div class="macro" style="background:#ff8c63; grid-column: span 1; color: black; font-weight: bold;">
+                    <div class="atas">
+                        <div>
+                            <img src="./05-image/fat-image.png">
+                        </div>
+                    </div>
+                    <div class="label">Fat</div>
+                    <div class="progress-bar"><div class="progress" id="fatBar"></div></div>
+                    <div class="subtext" id="fatText">0g / 0g</div>
+                </div>
+            </div>
+
+            <div class="all-button">
+                <div class="button-list">
+                    <div class="button1 active"><img src="./05-image/one.png"></div>
+                    <div class="button1" onclick="window.location.href='06_CalorieTracking.html'"><img src="./05-image/two.png"></div>
+                    <div class="button1" onclick="window.location.href='08_NutritionEducation1.html'"><img src="./05-image/three.png"></div>
+                    <div class="button1" onclick="window.location.href='07_HealthyRecipes1.html'"><img src="./05-image/four.png"></div>
+                    <div class="button1" onclick="window.location.href='09_NutritionConsultation1.html'"><img src="./05-image/five.png"></div>
+                    <div class="button1" onclick="window.location.href='10_Personalized-Nutrition1.html'"><img src="./05-image/six.png"></div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            // BLOCK ACCESS WITHOUT LOGIN
+            const token = localStorage.getItem("token");
+
+            if (!token) {
+                alert("Please login first");
+                window.location.href = "03_LoginDefault.html";
+            }
+
+            // LOAD REAL DATA FROM BACKEND
+            fetch("http://localhost:3000/api/nutrition/dashboard", {
+                headers: {
+                "Authorization": "Bearer " + token
+                }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success && data.user) {
+                    const name = data.user.display_name || "";
+                    document.querySelector(".awal h3").innerText = "Good Morning, " + name;
+                }
+                if (!data.success) {
+                    alert("Failed to load dashboard data");
+                return;
+                }
+
+                const {
+                caloriesLeft,
+                caloriesMax,
+                carbsNow,
+                carbsMax,
+                proteinNow,
+                proteinMax,
+                fatNow,
+                fatMax
+                } = data;
+
+                // UPDATE CALORIES
+                document.getElementById("calorieValue").innerText = caloriesLeft;
+                let percent = (caloriesLeft / caloriesMax) * 360;
+                document.getElementById("donut").style.setProperty("--percent", percent + "deg");
+
+                // UPDATE MACROS
+                function updateBar(now, max, barId, textId){
+                let width = (now / max) * 100;
+                document.getElementById(barId).style.width = width + "%";
+                document.getElementById(textId).innerText = now + "g / " + max + "g";
+                }
+
+                updateBar(carbsNow, carbsMax, "carbBar", "carbText");
+                updateBar(proteinNow, proteinMax, "proteinBar", "proteinText");
+                updateBar(fatNow, fatMax, "fatBar", "fatText");
+            })
+            .catch(err => {
+                console.error(err);
+                alert("Server error while loading dashboard");
+            });
+        </script>
+    </body>
+</html>

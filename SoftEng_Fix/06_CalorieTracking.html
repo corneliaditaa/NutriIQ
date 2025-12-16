@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Calorie Tracker</title>
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+                background-color: #121212;
+                font-family: Arial;
+                color: white;
+                display: flex;
+                justify-content: center;
+                min-height: 100vh;
+            }
+
+            .container {
+                width: 100%;
+                /* max-width: 400px; */
+                padding: 20px;
+                box-sizing: border-box;
+            }
+
+            .header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 20px;
+            }
+
+            .title {
+                font-size: 20px;
+                font-weight: 700;
+            }
+
+            .add-btn {
+                background-color: white;
+                color: black;
+                border: none;
+                padding: 8px 16px;
+                border-radius: 20px;
+                font-weight: 600;
+                cursor: pointer;
+                font-size: 14px;
+            }
+
+            .toggle-container {
+                background-color: white;
+                border-radius: 30px;
+                padding: 4px;
+                display: flex;
+                justify-content: space-between;
+                margin-bottom: 20px;
+            }
+
+            .toggle-btn {
+                flex: 1;
+                text-align: center;
+                padding: 10px 0;
+                border-radius: 25px;
+                font-size: 14px;
+                font-weight: 600;
+                color: #666;
+                cursor: pointer;
+                transition: background-color 0.3s;
+            }
+
+            .toggle-btn.active {
+                background-color: #FF5722;
+                color: white;
+            }
+
+            .card {
+                border-radius: 24px;
+                padding: 20px;
+                margin-bottom: 15px;
+                color: #121212;
+            }
+
+            .card-purple {
+                background-color: #DBC5FF;
+            }
+
+            .card-yellow {
+                background-color: #F3F079;
+            }
+
+            .card-title {
+                font-size: 18px;
+                font-weight: 700;
+                margin-bottom: 5px;
+            }
+
+            .chart-container {
+                display: flex;
+                margin-top: 20px;
+                height: 220px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .y-axis {
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                padding-right: 10px;
+                font-size: 12px;
+                color: #444;
+                height: 180px; 
+                min-width: 30px;
+                text-align: right;
+                margin-right: 7px;
+            }
+
+            .chart-area {
+                flex: 1;
+                position: relative;
+                height: 210px;
+                overflow: hidden; 
+            }
+
+            .grid-lines {
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                height: 180px; 
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                z-index: 0;
+                pointer-events: none;
+            }
+
+            .grid-line {
+                width: 100%;
+                border-top: 1px dashed rgba(0,0,0,0.1);
+            }
+
+            .bars-container {
+                position: absolute;
+                top: 22px;
+                left: 0;
+                right: 0;
+                height: 100%;
+                display: flex;
+                align-items: flex-end;
+                z-index: 1;
+                padding-bottom: 30px; 
+                box-sizing: border-box;
+                scrollbar-width: none; 
+                -ms-overflow-style: none;
+            }
+
+            .bars-container::-webkit-scrollbar {
+                display: none; 
+            }
+
+            .bars-container.mode-fit {
+                justify-content: space-between;
+                overflow-x: hidden;
+            }
+
+            .bars-container.mode-scroll {
+                justify-content: flex-start;
+                overflow-x: auto;
+                padding-right: 20px; 
+            }
+
+            .bar-group {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                height: 180px; 
+                justify-content: flex-end;
+            }
+
+            .mode-fit .bar-group {
+                width: 12%;
+            }
+
+            .mode-scroll .bar-group {
+                width: 40px; 
+                flex-shrink: 0; 
+                margin-right: 12px; 
+            }
+
+            .bar {
+                width: 100%;
+                background-color: #222;
+                border-radius: 4px;
+                transition: height 0.4s ease;
+            }
+
+            .bar.current {
+                background-color: #FF5722;
+            }
+
+            .x-label {
+                margin-top: 10px;
+                font-size: 11px;
+                color: #444;
+                font-weight: 500;
+                text-align: center;
+                height: 20px; 
+                white-space: nowrap;
+            }
+
+            .x-label.active {
+                background-color: rgba(0,0,0,0.4);
+                color: white;
+                padding: 2px 6px;
+                border-radius: 8px;
+            }
+
+            .subtitle {
+                font-size: 14px;
+                margin-bottom: 20px;
+                color: #333;
+            }
+
+            .macro-row {
+                display: flex;
+                gap: 10px;
+            }
+
+            .macro-box {
+                flex: 1;
+                border-radius: 16px;
+                padding: 15px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                height: 80px;
+            }
+
+            .bg-purple { background-color: #DBC5FF; }
+            .bg-green { background-color: #48C488; }
+            .bg-orange { background-color: #FF7043; }
+
+            .macro-label {
+                font-size: 14px;
+                margin-bottom: 4px;
+                color: #222;
+            }
+
+            .macro-value {
+                font-size: 24px;
+                font-weight: 700;
+                color: #111;
+            }
+
+            .all-button {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                width: 90%;
+                z-index: 2;
+                position: fixed;
+                bottom: 20px;
+                left: 20px;
+            }
+
+            .button-list {
+                width: 100%;
+                background-color: #2F2F2F;
+                height: 60px;
+                border-radius: 100px;
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+                padding: 0 12px;
+                align-items: center;
+                opacity: 1;
+            }
+
+            .button1 {
+                width: 50px;
+                height: 50px;
+                border-radius: 50%;
+                background-color: #474747;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 9999;
+            }
+
+            .button1 img {
+                width: 24px;
+                height: 24px;
+            }
+
+            .active {
+                background-color: #FF5A16 !important;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="container">
+            <div class="title" style="margin-bottom: 20px; margin-top: 30px;">Calorie & Macro Tracking</div>
+            <div class="header" style="margin-bottom: 20px; justify-content: start;">
+                <button class="add-btn" onclick="window.location.href='06_CalorieTracking2.html'">+ Add Entry</button>
+            </div>
+
+            <div class="toggle-container">
+                <div id="btn-daily" class="toggle-btn active" onclick="switchTab('daily')">Daily</div>
+                <div id="btn-weekly" class="toggle-btn" onclick="switchTab('weekly')">Weekly</div>
+                <div id="btn-monthly" class="toggle-btn" onclick="switchTab('monthly')">Monthly</div>
+            </div>
+
+            <div class="card card-purple">
+                <div class="card-title">Calorie Trends</div>
+                
+                <div class="chart-container">
+                    <div id="y-axis-target" class="y-axis">
+                    </div>
+                    
+                    <div class="chart-area">
+                        <div class="grid-lines">
+                            <div class="grid-line"></div>
+                            <div class="grid-line"></div>
+                            <div class="grid-line"></div>
+                            <div class="grid-line"></div>
+                            <div class="grid-line"></div>
+                            <div class="grid-line"></div>
+                        </div>
+                        
+                        <div id="bars-inject-target" class="bars-container mode-fit">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card card-yellow">
+                <div class="card-title">Macro Distribution</div>
+                <div class="macro-row">
+                    <div class="macro-box bg-purple">
+                        <div class="macro-label">Fats</div>
+                        <div class="macro-value" id="fat-val">0%</div>
+                    </div>
+                    <div class="macro-box bg-green">
+                        <div class="macro-label">Carbs</div>
+                        <div class="macro-value" id="carbs-val">0%</div>
+                    </div>
+                    <div class="macro-box bg-orange">
+                        <div class="macro-label">Protein</div>
+                        <div class="macro-value" id="protein-val">0%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="all-button">
+                <div class="button-list">
+                    <div class="button1" onclick="window.location.href='05_Home.html'"><img src="./05-image/one.png"></div>
+                    <div class="button1 active"><img src="./05-image/two.png"></div>
+                    <div class="button1" onclick="window.location.href='08_NutritionEducation1.html'"><img src="./05-image/three.png"></div>
+                    <div class="button1" onclick="window.location.href='07_HealthyRecipes1.html'"><img src="./05-image/four.png"></div>
+                    <div class="button1" onclick="window.location.href='09_NutritionConsultation1.html'"><img src="./05-image/five.png"></div>
+                    <div class="button1" onclick="window.location.href='10_Personalized-Nutrition1.html'"><img src="./05-image/six.png"></div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            const DAILY_LABELS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+            const WEEKLY_LABELS = Array.from({length:12},(_,i)=> 'W' + (i+1));
+            const MONTHLY_LABELS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+
+            // base chart structure with empty values (no hard-coded numbers)
+            const chartData = {
+                daily:  createSeries('fit', DAILY_LABELS),
+                weekly: createSeries('fit', WEEKLY_LABELS),
+                monthly:createSeries('fit', MONTHLY_LABELS)
+            };
+
+            function createSeries(mode, labels) {
+                return {
+                mode,
+                maxValue: 0,            // will be recalculated from data if API returns larger values
+                yLabels: [],                      // will be built dynamically
+                points: labels.map(l => ({ label: l, value: 0, active:false }))
+                };
+            }
+
+            // utility: compute nice max and y-axis labels
+            function computeYAxis(maxValue){
+                if (!maxValue || maxValue <= 0) maxValue = 10;
+
+                // choose a top that makes bars visible
+                let top = Math.ceil(maxValue / 100) * 100;
+                if (top < 200) top = 200;
+
+                const labels = [];
+                for (let i = 5; i >= 0; i--) {
+                    labels.push((top / 5) * i);
+                }
+
+                return { top, labels };
+            }
+
+            // render function (period: 'daily'|'weekly'|'monthly')
+            function renderChart(period) {
+                const data = chartData[period];
+                const chartHeightPx = 180;
+                const container = document.getElementById('bars-inject-target');
+                container.scrollLeft = 0;
+
+                container.className = 'bars-container ' + (data.mode === 'fit' ? 'mode-fit' : 'mode-scroll');
+
+                // build y-axis from computed top
+                const y = computeYAxis(data.maxValue);
+                data.yLabels = y.labels;
+                document.getElementById('y-axis-target').innerHTML = data.yLabels.map(l => `<span>${l}</span>`).join('');
+
+                // bars
+                let barsHTML = '';
+                const topValue = y.top || 1;
+                data.points.forEach(item => {
+                const safeVal = Math.max(0, item.value || 0);
+                let heightPx = (safeVal / topValue) * chartHeightPx;
+                if (!isFinite(heightPx)) heightPx = 0;
+                const barClass = item.active ? 'bar current' : 'bar';
+                const labelClass = item.active ? 'x-label active' : 'x-label';
+                const labelText = item.label || '&nbsp;';
+                barsHTML += `
+                    <div class="bar-group">
+                    <div class="${barClass}" style="height: ${heightPx}px;"></div>
+                    <div class="${labelClass}">${labelText}</div>
+                    </div>
+                `;
+                });
+
+                container.innerHTML = barsHTML;
+            }
+
+            // switch tab UI
+            function switchTab(period) {
+                document.querySelectorAll('.toggle-btn').forEach(btn => btn.classList.remove('active'));
+                document.getElementById('btn-' + period).classList.add('active');
+                renderChart(period);
+            }
+
+            // helper to safely set values into series arrays (fills zeros if missing)
+            function fillSeriesPoints(series, valuesArray, activeIndex = null) {
+                for (let i = 0; i < series.points.length; i++) {
+                const v = (valuesArray && i < valuesArray.length && valuesArray[i] != null) ? Number(valuesArray[i]) : 0;
+                series.points[i].value = isNaN(v) ? 0 : v;
+                series.points[i].active = (activeIndex === i);
+                }
+                // recalc maxValue from filled values
+                const maxFound = Math.max(...series.points.map(p => p.value), 0);
+                series.maxValue = Math.ceil(maxFound * 1.1) || 100;
+            }
+
+            // Fetch data from backend (no hard-coded injection) ----------
+            (function loadAll() {
+                const token = localStorage.getItem("token");
+                if (!token) {
+                alert("Please login first");
+                window.location.href = "03_LoginDefault.html";
+                return;
+                }
+
+                // DAILY: API returns totals for today. We map it to the correct weekday bar.
+                fetch("http://localhost:3000/api/nutrition/daily-tracking", {
+                headers: { "Authorization": "Bearer " + token }
+                })
+                .then(res => res.json())
+                .then(data => {
+                    console.log("DAILY:", data);
+
+                    const today = new Date().getDay();
+                    const index = (today + 6) % 7;
+
+                    chartData.daily.points.forEach(p => p.active = false);
+
+                    chartData.daily.points[index].value = data.calories;
+                    chartData.daily.points[index].active = true;
+
+                    renderChart('daily');
+                    const fat = Number(data.fat) || 0;
+                    const carbs = Number(data.carbs) || 0;
+                    const protein = Number(data.protein) || 0;
+
+                    const total = fat + carbs + protein;
+
+                    if (total > 0) {
+                        const fatPct = Math.round((fat / total) * 100);
+                        const carbsPct = Math.round((carbs / total) * 100);
+                        const proteinPct = Math.round((protein / total) * 100);
+
+                        document.getElementById("fat-val").textContent = fatPct + "%";
+                        document.getElementById("carbs-val").textContent = carbsPct + "%";
+                        document.getElementById("protein-val").textContent = proteinPct + "%";
+                    } else {
+                        document.getElementById("fat-val").textContent = "0%";
+                        document.getElementById("carbs-val").textContent = "0%";
+                        document.getElementById("protein-val").textContent = "0%";
+                    }
+                })
+                .catch(err => {
+                console.error("DAILY ERROR:", err);
+                // leave daily as zeros and render
+                renderChart('daily');
+                });
+
+                // WEEKLY
+                fetch("http://localhost:3000/api/nutrition/weekly-tracking", {
+                    headers: { "Authorization": "Bearer " + token }
+                })
+                .then(res => res.json())
+                .then(data => {
+                    console.log("WEEKLY:", data);
+                    console.log("WEEKLY POINTS:", chartData.weekly.points);
+                    console.log("WEEKLY MAX:", chartData.weekly.maxValue);
+                    console.log("WEEKLY TOP:", computeYAxis(chartData.weekly.maxValue));
+
+
+                    const weeks = Array.isArray(data?.weeks) ? data.weeks : [];
+                    const values = [];
+
+                    // Reset all actives first
+                    chartData.weekly.points.forEach(p => p.active = false);
+
+                    for (let i = 0; i < 12; i++) {
+                        const w = weeks[i];
+                        values.push(w && typeof w.calories === "number" ? w.calories : 0);
+                        if (w && w.active) chartData.weekly.points[i].active = true;
+                    }
+
+                    fillSeriesPoints(chartData.weekly, values);
+                    
+                    if (document.getElementById("btn-weekly").classList.contains("active")) {
+                        renderChart("weekly");
+                    }
+                })
+                .catch(err => {
+                    console.error("WEEKLY ERROR:", err);
+                });
+
+                // MONTHLY
+                fetch("http://localhost:3000/api/nutrition/monthly-tracking", {
+                    headers: { "Authorization": "Bearer " + token }
+                })
+                .then(res => res.json())
+                .then(data => {
+                    console.log("MONTHLY:", data);
+                    console.log("MONTHLY POINTS:", chartData.monthly.points);
+                    console.log("MONTHLY MAX:", chartData.monthly.maxValue);
+                    console.log("MONTHLY TOP:", computeYAxis(chartData.monthly.maxValue));
+
+                    const months = Array.isArray(data?.months) ? data.months : [];
+                    const values = [];
+
+                    // Reset actives
+                    chartData.monthly.points.forEach(p => p.active = false);
+
+                    for (let i = 0; i < 12; i++) {
+                        const m = months[i];
+                        values.push(m && typeof m.calories === "number" ? m.calories : 0);
+                        if (m && m.active) chartData.monthly.points[i].active = true;
+                    }
+
+                    fillSeriesPoints(chartData.monthly, values);
+
+                    if (document.getElementById("btn-monthly").classList.contains("active")) {
+                        renderChart("monthly");
+                    }
+                })
+                .catch(err => {
+                    console.error("MONTHLY ERROR:", err);
+                });
+            })();
+            // initial render
+            switchTab('daily');
+        </script>
+    </body>
+</html>

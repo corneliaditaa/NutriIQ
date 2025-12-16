@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Recipe Detail View</title>
+        <style>
+            body {
+                margin: 0;
+                padding: 0;
+                background-color: #121212;
+                font-family: Arial;
+                color: #ffffff;
+                display: flex;
+                justify-content: center;
+            }
+
+            .phone-container {
+                width: 100%;
+                background-color: #121212;
+                position: relative;
+                min-height: 100vh;
+                padding-bottom: 80px; 
+            }
+
+            .image-header {
+                position: relative;
+                width: 100%;
+                height: 300px;
+            }
+
+            .main-img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+
+            .arrow-container {
+                background-color: #232220;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                position: absolute;
+                top: 20px;
+                left: 10px;
+            }
+
+            .arrow-container img {
+                width: 18px;
+            }
+
+            .content-container {
+                position: relative;
+                margin-top: -40px;
+                background-color: #121212;
+                border-radius: 30px 30px 0 0;
+                padding: 30px 24px;
+                z-index: 10;
+            }
+
+            h1 {
+                font-size: 24px;
+                margin: 0 0 12px 0;
+            }
+
+            .description {
+                color: #a0a0a0;
+                font-size: 14px;
+                line-height: 1.5;
+                margin-bottom: 24px;
+            }
+
+            .nutrition-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 12px;
+                margin-bottom: 20px;
+            }
+
+            .nutri-card {
+                border-radius: 16px;
+                padding: 16px;
+                color: #1a1a1a;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                height: 80px;
+            }
+
+            .nutri-label { font-size: 14px; font-weight: 600; margin-bottom: 5px; }
+            .nutri-value-big { font-size: 18px; font-weight: 700; }
+            
+            .progress-container {
+                width: 100%;
+                height: 6px;
+                background-color: rgba(0,0,0,0.1);
+                border-radius: 10px;
+                margin-top: auto;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .progress-fill {
+                height: 100%;
+                background-color: #1a1a1a;
+                width: 0%; 
+                border-radius: 10px;
+                transition: width 1s ease-out;
+            }
+
+            .percent-row {
+                display: flex;
+                justify-content: space-between;
+                font-size: 12px;
+                font-weight: 600;
+                margin-top: 6px;
+                opacity: 0.7;
+            }
+
+            .card-cal { 
+                background-color: #E0C6FF;
+            }
+
+            .card-pro { 
+                background-color: #5DE2A5; 
+            }
+
+            .card-carb { 
+                background-color: #F4F27E; 
+            }
+
+            .card-fat { 
+                background-color: #FF7F56; 
+            }
+
+            .cta-button {
+                background-color: #FF5520;
+                color: white;
+                width: calc(100% - 48px);
+                border: none;
+                padding: 18px;
+                font-size: 16px;
+                font-weight: 700;
+                border-radius: 16px;
+                cursor: pointer;
+                position: fixed;
+                bottom: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                box-shadow: 0 4px 15px rgba(255, 85, 32, 0.3);
+            }
+
+            @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+            .content-container { animation: fadeIn 0.5s ease; }
+        </style>
+    </head>
+
+    <body>
+        <div class="phone-container">
+            <div class="image-header">
+                <div class="arrow-container" onclick="window.location.href='07_HealthyRecipes1.html'">
+                    <img src="./03-image/arrow.png">
+                </div>
+                <img id="main-image" src="" alt="Food" class="main-img">
+            </div>
+
+            <div class="content-container">
+                <h1 id="recipe-title"></h1>
+                <p id="recipe-desc" class="description"></p>
+
+                <div class="nutrition-grid">
+                    
+                    <div class="nutri-card card-cal">
+                        <div class="nutri-label">Calories</div>
+                        <div id="val-cals" class="nutri-value-big"></div>
+                    </div>
+
+                    <div class="nutri-card card-pro">
+                        <div class="nutri-label">Protein</div>
+                        <div class="progress-container">
+                            <div id="bar-protein" class="progress-fill"></div>
+                        </div>
+                        <div class="percent-row">
+                            <span id="percent-protein"></span>
+                            <span>100%</span>
+                        </div>
+                    </div>
+
+                    <div class="nutri-card card-carb">
+                        <div class="nutri-label">Carbs</div>
+                        <div class="progress-container">
+                            <div id="bar-carbs" class="progress-fill"></div>
+                        </div>
+                        <div class="percent-row">
+                            <span id="percent-carbs"></span>
+                            <span>100%</span>
+                        </div>
+                    </div>
+
+                    <div class="nutri-card card-fat">
+                        <div class="nutri-label">Fat</div>
+                        <div class="progress-container">
+                            <div id="bar-fat" class="progress-fill"></div>
+                        </div>
+                        <div class="percent-row">
+                            <span id="percent-fat"></span>
+                            <span>100%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="cta-button" onclick="window.location.href='07_HealthyRecipes3.html'">See Recipe</button>
+        </div>
+
+        <script>
+            async function loadRecipeDetail() {
+                const id = localStorage.getItem("recipe_id");
+                if (!id) return alert("No recipe selected");
+                
+                try {
+                    const res = await fetch(`http://localhost:3000/api/recipes/${id}`);
+                    const data = await res.json();
+                    
+                    if (!data.success) {
+                        console.error("Failed to load recipe", data);
+                        return;
+                    }
+                    
+                    const r = data.recipe;
+                    
+                    document.getElementById("main-image").src = r.image;
+                    document.getElementById("recipe-title").innerText = r.title;
+                    
+                    document.getElementById("val-cals").innerText = r.calories + " kcal";
+                    
+                    const protein = r.protein_g;
+                    const carbs = r.carbs_g;
+                    const fat = r.fat_g;
+                    
+                    const total = Math.max(1, protein + carbs + fat);
+                    
+                    const pPerc = Math.round((protein / total) * 100);
+                    const cPerc = Math.round((carbs / total) * 100);
+                    const fPerc = 100 - pPerc - cPerc;
+                    
+                    document.getElementById("percent-protein").innerText = pPerc + "%";
+                    document.getElementById("percent-carbs").innerText = cPerc + "%";
+                    document.getElementById("percent-fat").innerText = fPerc + "%";
+                    
+                    requestAnimationFrame(() => {
+                        document.getElementById("bar-protein").style.width = pPerc + "%";
+                        document.getElementById("bar-carbs").style.width = cPerc + "%";
+                        document.getElementById("bar-fat").style.width = fPerc + "%";
+                    });
+                    
+                    const ingPreview = r.ingredients.slice(0, 5).join(", ");
+                    document.getElementById("short-ingredients").innerHTML =
+                        `<p style="color:#bdbdbd;font-size:13px">
+                            <strong>Ingredients:</strong> ${ingPreview}${r.ingredients.length > 5 ? "…" : ""}
+                        </p>`;
+                    
+                    } catch (err) {
+                        console.error("DETAIL LOAD ERROR:", err);
+                    }
+                }
+                
+                document.addEventListener("DOMContentLoaded", loadRecipeDetail);
+        </script>
+    </body>
+</html>

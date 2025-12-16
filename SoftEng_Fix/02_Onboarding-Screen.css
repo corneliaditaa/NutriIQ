@@ -1,0 +1,52 @@
+body {
+    height: 100vh;
+    width: 100vw;
+    margin: 0;
+    font-family: Arial;
+}
+
+#main-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    background-color: #F75270;
+    justify-content: space-between;
+}
+
+#image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 50px;
+}
+
+#image-4 {
+    height: 380px;
+}
+
+#paragraph {
+    text-align: center;
+    padding: 30px;
+}
+
+#next {
+    display: flex;
+    justify-content: center;
+}
+
+.two {
+    background-color: #FFE243 !important;
+}
+
+.three {
+    background-color: #AEFF43 !important;
+}
+
+.four {
+    background-color: #43B4FF !important;
+}
+
+.five {
+    background-color: #7F43FF !important;
+}

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Personalized Nutrition Form</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: Arial;
+            }
+
+            body {
+                background-color: #121212;
+                color: #ffffff;
+                display: flex;
+                justify-content: center;
+                min-height: 100vh;
+            }
+
+            .container {
+                width: 100%;
+                max-width: 400px;
+                padding: 20px;
+                display: flex;
+                flex-direction: column;
+                position: relative;
+            }
+
+            .arrow-container {
+                background-color: #232220;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                margin-top: 30px;
+                margin-bottom: 30px;
+            }
+
+            .arrow-container img {
+                width: 18px;
+            }
+
+            .page-title {
+                font-size: 20px;
+                font-weight: 700;
+                margin-bottom: 25px;
+            }
+
+            .form-group {
+                margin-bottom: 20px;
+            }
+
+            .label {
+                display: block;
+                font-size: 14px;
+                margin-bottom: 8px;
+                color: #dddddd;
+            }
+
+            .input-box {
+                width: 100%;
+                background-color: transparent;
+                border: 2px solid white;
+                border-radius: 12px;
+                padding: 14px;
+                color: #ffffff;
+                font-size: 14px;
+                outline: none;
+            }
+
+            .input-box::placeholder {
+                color: #555555;
+            }
+
+            .input-box:focus {
+                border-color: #777777;
+            }
+
+            .gender-options {
+                display: flex;
+                gap: 20px;
+            }
+
+            .gender-opt {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                cursor: pointer;
+            }
+
+            .custom-checkbox {
+                width: 18px;
+                height: 18px;
+                border: 2px solid white;
+                border-radius: 4px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .gender-opt input {
+                display: none;
+            }
+
+            .gender-opt input:checked + .custom-checkbox {
+                background-color: #ffffff;
+            }
+            
+            .gender-text {
+                font-size: 14px;
+                color: #ffffff;
+            }
+
+            .row {
+                display: flex;
+                gap: 15px;
+            }
+
+            .col {
+                flex: 1;
+            }
+
+            .select-wrapper {
+                position: relative;
+            }
+
+            .select-box {
+                color: #000000;
+                width: 100%;
+                background-color: #000000;
+                border: 2px solid white;
+                border-radius: 12px;
+                padding: 14px;
+                color: white; 
+                font-size: 14px;
+                appearance: none;
+                cursor: pointer;
+            }
+
+            .select-box option {
+                color: #000000;
+                background-color: #ffffff;
+            }
+
+            .chevron {
+                position: absolute;
+                right: 15px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: #ff5722; 
+                pointer-events: none;
+                font-size: 12px;
+            }
+
+            .submit-btn {
+                background-color: #ff5722;
+                color: #ffffff;
+                border: none;
+                width: 100%;
+                padding: 16px;
+                border-radius: 30px;
+                font-size: 16px;
+                font-weight: 600;
+                cursor: pointer;
+                margin-top: 20px;
+            }
+
+            .submit-btn:hover {
+                background-color: #e64a19;
+            }
+
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="arrow-container" onclick="window.location.href='10_Personalized-Nutrition1.html'">
+                <img src="./03-image/arrow.png">
+            </div>
+            
+            <h1 class="page-title" id="txt-title"></h1>
+
+            <div class="form-group">
+                <label class="label" id="lbl-age"></label>
+                <input type="text" class="input-box" id="inp-age">
+            </div>
+
+            <div class="form-group">
+                <label class="label" id="lbl-gender"></label>
+                <div class="gender-options">
+                    <label class="gender-opt">
+                        <input type="radio" name="gender" value="male">
+                        <div class="custom-checkbox"></div>
+                        <span class="gender-text" id="txt-male"></span>
+                    </label>
+                    <label class="gender-opt">
+                        <input type="radio" name="gender" value="female">
+                        <div class="custom-checkbox"></div>
+                        <span class="gender-text" id="txt-female"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col">
+                    <div class="form-group">
+                        <label class="label" id="lbl-height"></label>
+                        <input type="text" class="input-box" id="inp-height">
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="form-group">
+                        <label class="label" id="lbl-weight"></label>
+                        <input type="text" class="input-box" id="inp-weight">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="label" id="lbl-allergies"></label>
+                <input type="text" class="input-box" id="inp-allergies">
+            </div>
+
+            <div class="form-group">
+                <label class="label" id="lbl-activity"></label>
+                <div class="select-wrapper">
+                    <select class="select-box" id="sel-activity">
+                        <option value="" disabled selected hidden id="opt-activity"></option>
+                        <option value="1">Sedentary (Little or no exercise)</option>
+                        <option value="2">Light Activity (1-3 days/week)</option>
+                        <option value="3">Moderate Activity (3-5 days/week)</option>
+                        <option value="4">Active Activity (6-7 days/week)</option>
+                    </select>
+                    <div class="chevron">&#9660;</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="label" id="lbl-goal"></label>
+                <div class="select-wrapper">
+                    <select class="select-box" id="sel-goal">
+                        <option value="" disabled selected hidden id="opt-goal"></option>
+                        <option value="1">Lose Weight</option>
+                        <option value="2">Maintain Weight</option>
+                        <option value="3">Gain Weight</option>
+                    </select>
+                    <div class="chevron">&#9660;</div>
+                </div>
+            </div>
+
+            <button class="submit-btn" id="btn-submit" onclick="submitNutrition()"></button>
+        </div>
+
+        <script>
+            window.onload = function () {
+                const formData = {
+                    title: "Personalized Nutrition Needs",
+                    labels: {
+                        age: "Age",
+                        gender: "Gender",
+                        male: "Male",
+                        female: "Female",
+                        height: "Height",
+                        weight: "Weight",
+                        allergies: "Allergies (Optional)",
+                        activity: "Activity Level",
+                        goal: "Health Goal"
+                    },
+                    placeholders: {
+                        age: "Enter Age...",
+                        height: "Enter Height...",
+                        weight: "Enter Weight...",
+                        allergies: "e.g Nuts, Dairy, etc...",
+                        dropdown: "Dropdown option"
+                    },
+                    buttonText: "Submit"
+                };
+
+                document.getElementById('txt-title').textContent = formData.title;
+
+                document.getElementById('lbl-age').textContent = formData.labels.age;
+                document.getElementById('inp-age').placeholder = formData.placeholders.age;
+
+                document.getElementById('lbl-gender').textContent = formData.labels.gender;
+                document.getElementById('txt-male').textContent = formData.labels.male;
+                document.getElementById('txt-female').textContent = formData.labels.female;
+
+                document.getElementById('lbl-height').textContent = formData.labels.height;
+                document.getElementById('inp-height').placeholder = formData.placeholders.height;
+
+                document.getElementById('lbl-weight').textContent = formData.labels.weight;
+                document.getElementById('inp-weight').placeholder = formData.placeholders.weight;
+
+                document.getElementById('lbl-allergies').textContent = formData.labels.allergies;
+                document.getElementById('inp-allergies').placeholder = formData.placeholders.allergies;
+
+                document.getElementById('lbl-activity').textContent = formData.labels.activity;
+                document.getElementById('opt-activity').textContent = formData.placeholders.dropdown;
+
+                document.getElementById('lbl-goal').textContent = formData.labels.goal;
+                document.getElementById('opt-goal').textContent = formData.placeholders.dropdown;
+
+                document.getElementById('btn-submit').textContent = formData.buttonText;
+            };
+
+            async function submitNutrition() {
+                const token = localStorage.getItem("token");
+                if (!token) {
+                    alert("You must login first");
+                    window.location.href = "03_Login.html";
+                    return;
+                }
+
+                // Collect the values
+                const age = document.getElementById("inp-age").value;
+                const gender = document.querySelector("input[name='gender']:checked")?.value;
+                const height = document.getElementById("inp-height").value;
+                const weight = document.getElementById("inp-weight").value;
+                const allergies = document.getElementById("inp-allergies").value;
+                const activity = document.getElementById("sel-activity").value;
+                const goal = document.getElementById("sel-goal").value;
+
+                // Simple validation
+                if (!age || !gender || !height || !weight || !activity || !goal) {
+                    alert("Please fill out all required fields");
+                    return;
+                }
+
+                // Calculate calorie target (Mifflin-St Jeor Example)
+                let bmr;
+                if (gender === "male") {
+                    bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+                } else {
+                    bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+                }
+
+                const activityFactors = {
+                    1: 1.2,
+                    2: 1.375,
+                    3: 1.55,
+                    4: 1.725
+                };
+
+                let calorieTarget = bmr * activityFactors[activity];
+
+                if (goal === "1") calorieTarget -= 300;     // Weight loss
+                if (goal === "3") calorieTarget += 300;     // Weight gain
+
+                const fats = Math.round(calorieTarget * 0.25 / 9);
+                const carbs = Math.round(calorieTarget * 0.45 / 4);
+                const protein = Math.round(calorieTarget * 0.30 / 4);
+
+                const body = {
+                    target_calories: Math.round(calorieTarget),
+                    target_fat: fats,
+                    target_carbs: carbs,
+                    target_protein: protein
+                };
+
+                try {
+                    const res = await fetch("http://localhost:3000/api/personalized/save", {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json",
+                            "Authorization": `Bearer ${token}`
+                        },
+                        body: JSON.stringify(body)
+                    });
+
+                    const data = await res.json();
+
+                    if (!data.success) {
+                        alert("Failed to save: " + data.message);
+                        return; 
+                    }
+
+                    alert("Nutrition preferences saved!");
+                    window.location.href = "10_Personalized-Nutrition1.html";
+
+                } catch (err) {
+                    console.error("SAVE ERROR:", err);
+                    alert("An error occurred while saving");
+                }
+            }
+        </script>
+    </body>
+</html>

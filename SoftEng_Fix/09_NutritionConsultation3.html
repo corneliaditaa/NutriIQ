@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Doctor Schedule</title>
+        <style>
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+                font-family: Arial;
+            }
+
+            body {
+                background-color: #121212;
+                color: #ffffff;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                min-height: 100vh;
+                padding: 20px;
+                padding-top: 0 !important;
+                padding-bottom: 40px !important;
+            }
+
+            .container {
+                width: 100%;
+                max-width: 400px;
+                background-color: #121212;
+                padding: 10px;
+                position: relative;
+                display: flex;
+                flex-direction: column;
+                height: 100%;
+            }
+
+            .arrow-container {
+                background-color: #232220;
+                width: 40px;
+                height: 40px;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+            }
+
+            .arrow-container img {
+                width: 18px;
+            }
+
+            .header {
+                text-align: center;
+                margin-bottom: 30px;
+            }
+
+            .profile-pic {
+                width: 100px;
+                height: 100px;
+                border-radius: 50%;
+                object-fit: cover;
+                border: 2px solid #2a2a2a;
+                margin-bottom: 15px;
+            }
+
+            .doctor-name {
+                font-size: 22px;
+                font-weight: 700;
+                letter-spacing: 0.5px;
+            }
+
+            .slots-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 15px;
+                margin-bottom: 100px;
+            }
+
+            .slot-card {
+                background-color: #355E5E;
+                border-radius: 15px;
+                padding: 15px;
+                height: 100px;
+                position: relative;
+                overflow: hidden;
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: flex-end;
+                cursor: pointer;
+                transition: transform 0.2s, background-color 0.3s;
+                border: 2px solid transparent; 
+            }
+
+            .slot-card::before {
+                content: '';
+                position: absolute;
+                top: -60%;
+                left: -20%;
+                width: 140%;
+                height: 120%;
+                background-color: #457070;
+                border-radius: 50%;
+                z-index: 0;
+                transition: background-color 0.3s;
+            }
+
+            .slot-card.selected {
+                background-color: #8BC34A; 
+                color: #ffffff;
+                border: 2px solid #aed581;
+            }
+
+            .slot-card.selected::before {
+                background-color: #aed581; 
+            }
+
+            .slot-info {
+                position: relative;
+                z-index: 1;
+                width: 100%;
+                display: flex;
+                justify-content: space-between;
+                font-size: 13px;
+                font-weight: 600;
+            }
+
+            .cta-container {
+                position: fixed;
+                bottom: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 100%;
+                max-width: 400px;
+                padding: 0 20px;
+                z-index: 10;
+            }
+
+            .next-btn {
+                width: 100%;
+                background-color: #ff5516;
+                color: white;
+                border: none;
+                padding: 16px;
+                border-radius: 30px;
+                font-size: 16px;
+                font-weight: 700;
+                cursor: pointer;
+                transition: background 0.3s;
+            }
+
+            .next-btn:hover {
+                background-color: #e04b14;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="container">
+            <div class="arrow-container" onclick="window.location.href='09_NutritionConsultation2.html'">
+                <img src="./03-image/arrow.png">
+            </div>
+
+            <div class="header">
+                <img src="" alt="Profile" class="profile-pic" id="profile-img">
+                <h1 class="doctor-name" id="doctor-name"></h1>
+            </div>
+
+            <div class="slots-grid" id="slots-container">
+                </div>
+
+            <div class="cta-container">
+                <button class="next-btn" onclick="window.location.href='09_NutritionConsultation4.html'">Next</button>
+            </div>
+        </div>
+
+        <script>
+            async function loadExpertData() {
+                const expertId = localStorage.getItem("expert_id");
+
+                if (!expertId) {
+                    alert("No expert selected!");
+                    return;
+                }
+
+                try {
+                    const res = await fetch(`http://localhost:3000/api/experts/get-expert/${expertId}`);
+                    const data = await res.json();
+
+                    if (!data.success) {
+                        alert("Failed to load expert data");
+                        return;
+                    }
+
+                    const expert = data.expert;
+
+                    document.getElementById("profile-img").src = expert.image;
+                    document.getElementById("doctor-name").textContent = expert.name;
+
+                    if (!expert.schedule || expert.schedule.length === 0) {
+                        document.getElementById("slots-container").innerHTML = "<p>No schedules available.</p>";
+                        return;
+                    }
+
+                    renderSlots(expert.schedule);
+
+                } catch (err) {
+                    console.error("LOAD DOCTOR ERROR:", err);
+                }
+            }
+
+            function renderSlots(schedule) {
+                const container = document.getElementById("slots-container");
+                container.innerHTML = "";
+
+                schedule.forEach((slot, index) => {
+                    container.innerHTML += `
+                        <div class="slot-card" data-index="${index}">
+                            <div class="slot-info">
+                                <span>${slot.day_of_week}</span>
+                                <span>${slot.start_time}</span>
+                                <span> - </span>
+                                <span>${slot.end_time}</span>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                const cards = document.querySelectorAll(".slot-card");
+
+                cards.forEach(card => {
+                    card.addEventListener("click", function () {
+                        cards.forEach(c => c.classList.remove("selected"));
+                        this.classList.add("selected");
+
+                        const index = this.dataset.index;
+                        localStorage.setItem("selected_slot", JSON.stringify(schedule[index]));
+                    });
+                });
+
+                if (cards[0]) {
+                    cards[0].classList.add("selected");
+                    localStorage.setItem("selected_slot", JSON.stringify(schedule[0]));
+                }
+            }
+
+            loadExpertData();
+        </script>
+    </body>
+</html>

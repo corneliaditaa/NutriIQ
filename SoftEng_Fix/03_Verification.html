@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP Screen</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f0f0f;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+
+        .arrow-container {
+            background-color: #232220;
+            width: 15px;
+            height: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 8px;
+            border-radius: 50%;
+            margin-top: 20px;
+            margin-left: 20px;
+        }
+
+        .container {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h2 {
+            margin-top: 10px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        p {
+            margin-top: -5px;
+            color: #ababab;
+        }
+
+        .title {
+            display: flex;
+            flex-direction: column;
+            align-items: start;
+            justify-content: left;
+            width: 95%;
+        }
+
+        .otp-boxes {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+            justify-content: space-between;
+        }
+
+        .otp-boxes input {
+            width: 45px;
+            height: 55px;
+            text-align: center;
+            font-size: 22px;
+            background: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 10px;
+            color: white;
+            outline: none;
+        }
+
+        .resend {
+            margin-top: 50px;
+            font-size: 14px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .resend a {
+            color: #ff6b30;
+            text-decoration: none;
+        }
+
+        .btn {
+            margin-top: 180px;
+            background: #ff6b30;
+            width: 80%;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Keyboard */
+        .keyboard {
+            background: #1a1a1a;
+            padding: 15px;
+            border-top: 1px solid #333;
+            display: none;
+        }
+
+        .keyboard-row {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .key {
+            width: 70px;
+            height: 50px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #2c2c2c;
+            border-radius: 8px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+    </style>
+    </head>
+    <body>
+        <div class="arrow-container">
+            <img src="./03-image/arrow.png">
+        </div>
+        <div class="container">
+            <div class="title">
+                <h2>Welcome Back to NutriQ</h2>
+                <p>Eat better. Get back on track</p>
+            </div>
+
+            <div class="otp-boxes">
+                <input maxlength="1" class="otp">
+                <input maxlength="1" class="otp">
+                <input maxlength="1" class="otp">
+                <input maxlength="1" class="otp">
+                <input maxlength="1" class="otp">
+                <input maxlength="1" class="otp">
+            </div>
+
+            <div class="resend">
+                Didn't receive code? <br><a onclick="resendOtp()">Resend code</a>
+            </div>
+
+            <div class="btn" onclick="verifyOtp()">Verify</div>
+        </div>
+
+        <div class="keyboard" id="keyboard">
+            <div class="keyboard-row">
+                <div class="key">1</div>
+                <div class="key">2</div>
+                <div class="key">3</div>
+            </div>
+            <div class="keyboard-row">
+                <div class="key">4</div>
+                <div class="key">5</div>
+                <div class="key">6</div>
+            </div>
+            <div class="keyboard-row">
+                <div class="key">7</div>
+                <div class="key">8</div>
+                <div class="key">9</div>
+            </div>
+            <div class="keyboard-row">
+                <div class="key">0</div>
+            </div>
+        </div>
+
+        <script>
+            const otpInputs = document.querySelectorAll(".otp");
+            const keyboard = document.getElementById("keyboard");
+            let currentInput = null;
+
+            // --- FOCUS BEHAVIOR: SHOW KEYBOARD ---
+            otpInputs.forEach((input, index) => {
+
+                input.addEventListener("focus", () => {
+                    keyboard.style.display = "block";
+                    currentInput = input;
+                });
+
+                // --- Auto move to next box ---
+                input.addEventListener("input", () => {
+                    const value = input.value.replace(/[^0-9]/g, ""); // only digits
+                    input.value = value;
+
+                    if (value && index < otpInputs.length - 1) {
+                        otpInputs[index + 1].focus();
+                    }
+                });
+
+                // --- Backspace behavior ---
+                input.addEventListener("keydown", (e) => {
+                    if (e.key === "Backspace" && input.value === "" && index > 0) {
+                        otpInputs[index - 1].focus();
+                    }
+
+                    // --- Press Enter to verify ---
+                    if (e.key === "Enter") {
+                        verifyOtp();
+                    }
+                });
+            });
+
+            // --- On-screen keyboard clicking ---
+            document.querySelectorAll(".key").forEach(key => {
+                key.addEventListener("click", () => {
+                    if (!currentInput) return;
+
+                    currentInput.value = key.textContent;
+
+                    let next = currentInput.nextElementSibling;
+                    if (next && next.classList.contains("otp")) {
+                        next.focus();
+                    }
+                });
+            });
+
+            // Hide keyboard if clicking outside
+            document.addEventListener("click", (e) => {
+                if (!e.target.classList.contains("otp") && !e.target.classList.contains("key")) {
+                    keyboard.style.display = "none";
+                }
+            });
+        </script>
+
+        <script>
+            function getOtpValue() {
+                let otp = "";
+                document.querySelectorAll(".otp").forEach(input => {
+                otp += input.value;
+                });
+                return otp;
+            }
+
+            // VERIFY OTP
+            function verifyOtp() {
+                const otp = getOtpValue();
+
+                if (otp.length !== 6) {
+                alert("Please enter the 6-digit OTP");
+                return;
+                }
+
+                // token from login must be stored earlier
+                const token = localStorage.getItem("token");
+
+                if (!token) {
+                alert("Login session expired. Please login again.");
+                window.location.href = "03_LoginDefault.html";
+                return;
+                }
+
+                fetch("http://localhost:3000/api/auth/verify-otp", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": "Bearer " + token
+                },
+                body: JSON.stringify({ otp })
+                })
+                .then(res => res.json())
+                .then(data => {
+                if (data.success) {
+                    window.location.href = "05_Home.html";
+                } else {
+                    console.log("Error:" + data.message);
+                }
+                })
+                .catch(err => {
+                console.error(err);
+                });
+            }
+
+            // RESEND OTP
+            function resendOtp() {
+                const token = localStorage.getItem("token");
+
+                if (!token) {
+                alert("Login session expired. Please login again.");
+                return;
+                }
+
+                fetch("http://localhost:3000/api/auth/send-verification-otp", {
+                method: "POST",
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+                })
+                .then(res => res.json())
+                .then(data => {
+                if (data.success) {
+                    alert("New OTP has been sent to your email.");
+                } else {
+                    alert("Error:" + data.message);
+                }
+                })
+                .catch(err => {
+                console.error(err);
+                alert("Server error.");
+                });
+            }
+        </script>
+
+        <script>
+            // AUTO-SEND OTP WHEN PAGE LOADS
+            window.addEventListener("load", () => {
+                const token = localStorage.getItem("token");
+
+                if (!token) {
+                alert("Login session expired. Please login again.");
+                window.location.href = "03_LoginDefault.html";
+                return;
+                }
+
+                fetch("http://localhost:3000/api/auth/send-verification-otp", {
+                method: "POST",
+                headers: {
+                    "Authorization": "Bearer " + token
+                }
+                })
+                .then(res => res.json())
+                .then(data => {
+                if (data.success) {
+                    console.log("OTP automatically sent");
+                } else {
+                    alert("Error:" + data.message);
+                }
+                })
+                .catch(err => {
+                console.error(err);
+                alert("Server error while sending OTP");
+                });
+            });
+        </script>
+    </body>
+</html>
